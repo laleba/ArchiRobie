@@ -1,8 +1,13 @@
 # ArchiRobie: Multi-Agent Architectural Knowledge Workflows
 ### Conceptual Topology for Human-AI Co-Creation & Design Decision Support
 
-Assoc. Prof. Dr. Lale Başarır | Izmir University of Economics  
-**Initiative:** UMAI Lab **Conceptual Lead & Director:**
+Assoc. Prof. Dr. Lale Başarır | İzmir University of Economics  
+**Conceptual lead:** Lale Başarır  
+**Initiative:** UMAI Lab (independent research initiative)
+
+**Project status:** Concept-stage multi-agent framework for architectural design decisions. Public materials describe the agent architecture and decision workflow.
+
+**Proposed pilot:** Use a single design-to-fabrication case to examine whether an AI-assisted workflow can surface production constraints, compare design options, and help architects document the reasons for a decision.
 
 ---
 
