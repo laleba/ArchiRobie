@@ -34,5 +34,5 @@ flowchart TD
 
 #### 3. Core Conceptual Principles
 * **Human-in-the-Loop Agency:** Maintaining the architect as the primary conceptual author and critical evaluator while delegating cross-domain synthesis to specialized agents.
-* **Modular Tool Integration:** Designed to interface conceptually across computational design environments (Rhino/Grasshopper), node-based orchestration (ComfyUI, n8n, Langflow), and spatial evaluation metrics.
+* **Modular Tool Integration:** Designed to interface conceptually across computational design environments (Rhino/Grasshopper), node-based orchestration (ComfyUI, Dify), and spatial evaluation metrics.
 * **Explainable Design Feedback:** Prioritizing transparent decision matrices over black-box generation.
