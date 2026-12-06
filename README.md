@@ -18,17 +18,9 @@ Rather than treating AI as a single-step image or geometry generator, **ArchiRob
 
 #### 2. Multi-Agent System Topology
 
-```mermaid
-flowchart TD
-    Architect([Human Architect / Conceptual Lead]) <--> Orchestrator[Orchestrator Agent]
-    Orchestrator --> Context[Context & Regulatory Agent]
-    Orchestrator --> Spatial[Spatial & Generative Workflow Agent]
-    Orchestrator --> HumanEval[Human-Centric & Physiological Evaluation Agent]
-    Context --> Synthesis[Design Critique & Decision Matrix]
-    Spatial --> Synthesis
-    HumanEval --> Synthesis
-    Synthesis --> Architect
-```
+![ArchiRobie workflow diagram](docs/archirobie-workflow.svg)
+
+The architect and orchestrator exchange information. The orchestrator routes work to the context and regulatory, spatial and generative, and human-centric and physiological evaluation agents. Their findings feed the design critique and decision matrix, which returns feedback to the architect.
 
 ---
 
