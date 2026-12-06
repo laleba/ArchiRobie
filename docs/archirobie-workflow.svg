@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="400" viewBox="0 0 850 400" role="img" aria-labelledby="title desc">
+<title id="title">ArchiRobie multi-agent design workflow</title>
+<desc id="desc">The architect and orchestrator exchange information. Three specialist agents feed the decision matrix, which returns feedback to the architect.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#475569"/></marker></defs>
+<rect width="850" height="400" rx="12" fill="#f8fafc"/>
+<g fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)">
+<path d="M400 74V111" marker-start="url(#arrow)"/>
+<path d="M378 163V184H134V210"/><path d="M400 163V210"/><path d="M422 163V184H666V210"/>
+<path d="M134 262V290H316V316"/><path d="M400 262V316"/><path d="M666 262V290H484V316"/>
+<path d="M563 344H820V46H534"/>
+</g>
+<g font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+<rect x="270" y="22" width="260" height="48" rx="8" fill="#e0f2fe" stroke="#0369a1"/>
+<text fill="#0f172a"><tspan x="400" y="51">Human Architect / Conceptual Lead</tspan></text>
+<rect x="270" y="115" width="260" height="48" rx="8" fill="#e0f2fe" stroke="#0369a1"/>
+<text fill="#0f172a"><tspan x="400" y="144">Orchestrator Agent</tspan></text>
+<rect x="12" y="214" width="244" height="48" rx="8" fill="#e0f2fe" stroke="#0369a1"/>
+<text fill="#0f172a"><tspan x="134" y="243">Context &amp; Regulatory Agent</tspan></text>
+<rect x="278" y="214" width="244" height="48" rx="8" fill="#e0f2fe" stroke="#0369a1"/>
+<text fill="#0f172a"><tspan x="400" y="243">Spatial &amp; Generative Workflow Agent</tspan></text>
+<rect x="544" y="214" width="244" height="48" rx="8" fill="#e0f2fe" stroke="#0369a1"/>
+<text fill="#0f172a"><tspan x="666" y="234">Human-Centric &amp; Physiological</tspan><tspan x="666" y="251">Evaluation Agent</tspan></text>
+<rect x="237" y="320" width="326" height="48" rx="8" fill="#e0f2fe" stroke="#0369a1"/>
+<text fill="#0f172a"><tspan x="400" y="349">Design Critique &amp; Decision Matrix</tspan></text>
+</g></svg>
