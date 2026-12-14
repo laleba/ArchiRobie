@@ -1,0 +1,15 @@
+{
+  "name": "archirobie-xray",
+  "version": "14.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "vendor": "node prepare-vendor.mjs",
+    "test": "node --test ../../tests/xray.test.mjs"
+  },
+  "dependencies": {
+    "@mlc-ai/web-llm": "0.2.80",
+    "three": "0.183.2",
+    "web-ifc": "0.0.80"
+  }
+}

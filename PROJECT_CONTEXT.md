@@ -16,7 +16,7 @@ The architect sets an intent and constraints. An orchestrator distributes work a
 
 | ArchiRobie area | Scope and maturity |
 | --- | --- |
-| X-Ray | Separate working prototype for geometry review and comparison of conceptual structural schemes |
+| X-Ray | [Working prototype](apps/xray/README.md) for geometry review and comparison of conceptual structural schemes |
 | ESO (Environmental Systems Outlook) | Proposed environmental systems evaluation |
 | NeuroArchitect | Proposed study of human experience and spatial response |
 | The Oracle | Proposed module whose responsibilities remain open |

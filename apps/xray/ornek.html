@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore structural alternatives for the Campus Workshop sample building in 2D and 3D X-Ray views.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101316">
+  <title>Revit X-Ray · Structural Systems Studio</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js?v=11"></script>
+<link rel="stylesheet" href="./studio.css?v=11"></head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="./" aria-label="ArchiRobie Revit X-Ray home"><span class="brand-icon" data-icon="cube"></span><span>ArchiRobie</span></a>
+      <span class="top-divider"></span><span class="product">Revit X-Ray</span>
+      <div class="top-actions">
+        <a class="help-button ifc-entry" href="./">Demo pavilion project</a>
+        <span class="private-label"><span data-icon="lock"></span> Concept prototype</span>
+        <button type="button" class="help-button" id="open-guide" aria-label="How does it work?"><span data-icon="circle-help"></span><span>How does it work?</span></button>
+      </div>
+    </div>
+  <nav class="studioNav" aria-label="ArchiRobie modules"><a href="./kutle.html" aria-current="page">X-Ray</a><span title="Environmental Systems Outlook">ESO</span><span>NeuroArchitect</span><span>The Oracle</span><span title="Regulations">ByLawer</span><small>X-Ray active · Other modules planned</small></nav></header>
+  <main class="page">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Structural systems studio</h1>
+        <p>See the structure inside the architectural model and compare alternatives.</p>
+      </div>
+      <div class="sample">
+        <span class="sample-icon" data-icon="building"></span>
+        <div><div class="eyebrow">SAMPLE MODEL</div><strong>Campus Workshop</strong><span class="sample-meta" id="sample-meta">3 floors · 18 × 12 m</span></div>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <aside class="panel controls" aria-label="Model settings">
+        <div class="panel-heading"><span data-icon="sliders"></span><h2>Model settings</h2></div>
+        <section class="control-section system-section" aria-labelledby="system-heading">
+          <h3 class="eyebrow" id="system-heading">STRUCTURAL SYSTEM</h3>
+          <div id="system-options" class="system-options" role="radiogroup" aria-labelledby="system-heading"></div>
+          <button class="text-button compare-button" id="open-compare" type="button"><span data-icon="compare"></span>Compare systems<span class="end-icon" data-icon="chevron"></span></button>
+        </section>
+        <section class="control-section layer-section" aria-labelledby="layer-heading">
+          <h3 class="eyebrow" id="layer-heading">VISIBLE LAYERS</h3>
+          <div id="layer-options" class="layer-options"></div>
+          <div class="opacity-box" id="opacity-box">
+            <label for="opacity">Envelope opacity <output id="opacity-value" for="opacity">20%</output></label>
+            <input type="range" id="opacity" min="0" max="100" value="20">
+            <div class="range-labels"><span>Transparent</span><span>Opaque</span></div>
+          </div>
+        </section>
+        <div class="geometry-section"><button type="button" class="text-button" id="open-grid"><span data-icon="ruler"></span>Edit grid spacing<span class="end-icon" data-icon="chevron"></span></button></div>
+      </aside>
+
+      <section class="panel viewer" aria-labelledby="viewer-heading">
+        <div class="viewer-head">
+          <div class="viewer-title"><span data-icon="scan"></span><h2 id="viewer-heading">X-Ray view</h2></div>
+          <div class="segments" aria-label="View" role="group">
+            <button type="button" data-view="3d" aria-pressed="true"><span data-icon="cube"></span>3D model</button>
+            <button type="button" data-view="2d" aria-pressed="false"><span data-icon="floor-plan"></span>2D plan</button>
+          </div>
+        </div>
+        <div class="stage" id="stage">
+          <canvas id="drawing" aria-label="Campus Workshop structural model view. Click elements or select them in the element information panel." tabindex="0"></canvas>
+          <div class="viewport-label"><span class="view-dot"></span><span id="viewport-label">3D MODEL</span></div>
+          <div class="view-tools" aria-label="Camera controls">
+            <button type="button" id="zoom-in" data-icon="plus" aria-label="Zoom in" title="Zoom in"></button>
+            <button type="button" id="zoom-out" data-icon="minus" aria-label="Zoom out" title="Zoom out"></button>
+            <button type="button" id="reset-camera" data-icon="focus" aria-label="Reset view" title="Reset view"></button>
+          </div>
+          <div class="stage-bottom">
+            <p class="view-tip" id="view-tip"><span data-icon="mouse"></span><span>Drag to rotate · Click to select an element</span></p>
+            <div class="axes" id="axes" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="levels-bar">
+          <span class="level-label"><span data-icon="layers"></span> Floor</span>
+          <div id="level-buttons" class="level-options" role="group" aria-label="Visible floor"></div>
+          <span id="level-height" class="level-height"></span>
+        </div>
+        <div class="viewer-status" aria-live="polite">
+          <span><i class="status-dot"></i><span id="active-scheme">Reinforced concrete</span></span><span id="visible-count"></span>
+        </div>
+      </section>
+
+      <aside class="panel inspector" aria-label="Element information">
+        <div class="panel-heading"><span data-icon="crosshair"></span><h2>Element information</h2></div>
+        <div class="selected-detail" id="selected-detail" aria-live="polite"></div>
+        <div class="element-picker" id="element-picker">
+          <label for="element-select">Select a visible element</label>
+          <select id="element-select"></select>
+        </div>
+        <section class="typicals" aria-labelledby="typical-heading">
+          <h3 class="eyebrow" id="typical-heading">TYPICAL PRELIMINARY SIZES</h3>
+          <p class="typical-caption" id="typical-caption">Sample scenario · 6 × 6 m grid</p>
+          <div id="typical-list" class="typical-list"></div>
+        </section>
+      </aside>
+    </div>
+    <footer class="notice">
+      <span class="notice-icon" data-icon="info"></span>
+      <p><strong>Early design support.</strong> Preliminary sizes are illustrative assumptions and do not replace engineering calculations or approval.</p>
+      <button type="button" class="text-button notice-link" id="open-method">Review assumptions<span data-icon="arrow-up-right"></span></button>
+    </footer>
+  </main>
+
+  <dialog id="guide-dialog" aria-labelledby="guide-title" class="dialog">
+    <div class="dialog-head"><div><div class="eyebrow">MODEL AND METHOD</div><h2 id="guide-title">How does the prototype work?</h2></div><button class="icon-button close-dialog" type="button" data-icon="x" aria-label="Close dialog"></button></div>
+    <div class="dialog-body prose">
+      <p>Campus Workshop is a fictional three-storey building. Floor height is 3.60 m and reference grid spacing is 6 m in both directions. The 2D plan and 3D model share the same structural elements and IDs.</p>
+      <ol><li>Choose a reinforced concrete, steel or hybrid system.</li><li>Open a floor in the 2D plan or drag the 3D model to rotate it. Filter the model using the floor buttons below.</li><li>Adjust the architectural envelope transparency, toggle structural layers and select an element to inspect its details.</li><li>Change grid spacing to see the alternative geometry update in both views.</li></ol>
+      <h3>Scope of preliminary sizes</h3>
+      <p>Sizes are illustrative values for the 6 × 6 m reference grid. Changing the grid updates geometry and spacing. Sections remain schematic and preliminary sizes are hidden. This prototype does not check loads, seismic effects, ground conditions, deflection or regulations. Actual project sizes must be calculated and approved by a qualified structural engineer.</p>
+      <p>This version runs a sample model in the browser. This web prototype operates independently of Revit 2026.</p>
+      <p><a href="https://www.istructe.org/getattachment/Resources/Guidance/Conceptual-design-of-buildings/Prelims-Conceptual-design.pdf?lang=en-GB" target="_blank" rel="noopener noreferrer">About conceptual structural design · IStructE ↗</a></p>
+    </div>
+  </dialog>
+
+  <dialog id="compare-dialog" aria-labelledby="compare-title" class="dialog wide">
+    <div class="dialog-head"><div><div class="eyebrow">CAMPUS WORKSHOP</div><h2 id="compare-title">Compare structural systems</h2></div><button class="icon-button close-dialog" type="button" data-icon="x" aria-label="Close dialog"></button></div>
+    <div class="dialog-body">
+      <p class="dialog-intro" id="compare-caption"></p>
+      <div class="comparison-scroll" id="comparison"></div>
+    </div>
+  </dialog>
+
+  <dialog id="grid-dialog" aria-labelledby="grid-title" class="dialog">
+    <div class="dialog-head"><div><div class="eyebrow">CAMPUS WORKSHOP</div><h2 id="grid-title">Edit grid spacing</h2></div><button class="icon-button close-dialog" type="button" data-icon="x" aria-label="Close dialog"></button></div>
+    <form id="grid-form" class="dialog-body">
+      <p class="dialog-intro">Change the uniform grid spacing in both directions. Changes update the plan and 3D model together.</p>
+      <div class="form-fields">
+        <label for="span-x">X direction <small>3 bays</small><span><input type="number" id="span-x" required min="4.5" max="7.5" step="0.1"> m</span></label>
+        <label for="span-y">Y direction <small>2 bays</small><span><input type="number" id="span-y" required min="4.5" max="7.5" step="0.1"> m</span></label>
+      </div>
+      <p class="form-note">Range: 4.5–7.5 m. Preliminary sizes apply to the 6 × 6 m reference grid.</p>
+      <div class="form-actions"><button id="grid-reference" class="secondary-button" type="button">Reset to 6 × 6 m</button><button type="submit" class="primary-button">Apply to model</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

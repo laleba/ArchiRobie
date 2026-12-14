@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore architectural geometry and structural candidates in your IFC model.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101316">
+  <title>Demo pavilion · ArchiRobie X-Ray</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./ifc.css?v=6">
+  <script type="module" src="./ifc-app.js?v=14"></script>
+<link rel="stylesheet" href="./studio.css?v=14"></head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="./"><span class="brand-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5.2v9.6L12 22l-9-5.2V7.2zM3.5 7.5 12 12l8.5-4.5M12 12v9.5"/></svg></span>ArchiRobie</a>
+      <span class="top-divider"></span><span class="product">X-Ray</span>
+      <div class="top-actions"><a class="help-button ifc-entry" href="./kutle.html">Start with massing</a><a class="help-button" href="./ornek.html">Campus Workshop example</a><a id="return-project" class="help-button" href="./" hidden>Demo pavilion</a><button class="help-button ifc-entry" type="button" id="change-file" hidden>Open another IFC</button></div>
+    </div>
+  <nav class="studioNav" aria-label="ArchiRobie modules"><a href="./kutle.html" aria-current="page">X-Ray</a><span title="Environmental Systems Outlook">ESO</span><span>NeuroArchitect</span><span>The Oracle</span><span title="Regulations">ByLawer</span><small>X-Ray active · Other modules planned</small></nav></header>
+  <main class="page ifc-page">
+    <section class="intro">
+      <div><h1 id="project-heading">Demo pavilion</h1><p id="project-description">Generate structural options from architectural geometry and compare their spatial impact.</p></div>
+      <div class="local-badge" id="local-badge"><i class="status-dot"></i> <span id="source-label">Synthetic geometry</span></div>
+    </section>
+    <input type="file" id="model-file" accept=".ifc" hidden>
+    <section id="import-card" class="panel import-card" aria-labelledby="import-title">
+      <span class="import-icon" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H5v20h14V8m-6-6v6h6m-6-6 6 6M8 15h8m-4-4v8"/></svg></span>
+      <h2 id="import-title">Demo pavilion project</h2>
+      <p id="import-help">Opening the project. You can choose an .ifc file to explore another model.</p>
+      <button type="button" class="primary-button" id="choose-file" disabled>Choose IFC file</button>
+      <p class="import-status" id="import-status" role="status"></p>
+    </section>
+    <nav class="scope-tabs" id="scope-tabs" aria-label="Review scope" hidden>
+      <button type="button" id="design-scope" aria-pressed="true">Design assistant</button>
+      <button type="button" id="review-scope" aria-pressed="false">Whole building</button>
+      <button type="button" id="local-scope" aria-pressed="false">Local concrete scheme</button>
+    </nav>
+    <section id="proposals" hidden>
+      <div class="proposalHead"><h2>Structural system proposals</h2><a href="#agents">Review with six agents ↓</a></div>
+      <p id="proposal-note"></p><div id="design-switches" class="design-switches" role="group" aria-label="Structural system options"></div>
+      <details><summary>Compare systems · decision matrix</summary><div id="comparison"></div></details>
+    </section>
+    <section id="pilot-workspace" class="workspace pilot-workspace" hidden>
+      <aside class="panel pilot-aside">
+        <div class="panel-heading"><h2>Model and layers</h2></div>
+        <div class="pilot-control">
+          <div id="file-name" class="file-name"></div>
+          <p id="model-summary" class="model-summary"></p>
+          <div id="model-facts" class="pilot-facts"></div>
+          <p id="ifc-inventory-note" class="control-help" hidden></p>
+        </div>
+        <div class="pilot-control design-controls" id="design-controls">
+          <label for="design-roof" class="pilot-field-label">Selected roof</label>
+          <select id="design-roof" class="pilot-select"></select>
+          <label for="design-base" class="pilot-field-label">Lower level for support review</label>
+          <select id="design-base" class="pilot-select"></select>
+          <label for="design-goal" class="pilot-field-label">Architectural preference</label>
+          <select id="design-goal" class="pilot-select">
+            <option value="clear">Keep the central space clear</option>
+            <option value="flexible">Consider a central support</option>
+          </select>
+        </div>
+        <div class="pilot-control" id="pair-controls">
+          <label for="pair" class="pilot-field-label">Selected level pair</label>
+          <select id="pair" class="pilot-select"></select>
+          <p id="pair-note" class="control-help"></p>
+        </div>
+        <div class="pilot-control">
+          <h3 class="eyebrow">VISIBILITY LAYERS</h3>
+          <label class="layer-row"><i class="layer-mark" style="--swatch:#a6bdca"></i>Architectural geometry<input id="show-arch" type="checkbox" role="switch" checked></label>
+          <label class="layer-row"><i class="layer-mark" style="--swatch:#87a7e3"></i>Existing IFC structure<input id="show-existing" type="checkbox" role="switch" checked></label>
+          <label class="layer-row" data-local-layer><i class="layer-mark" style="--swatch:#ffac72"></i>Column candidates<input id="show-columns" type="checkbox" role="switch" checked></label>
+          <label class="layer-row" data-local-layer><i class="layer-mark" style="--swatch:#65d7c7"></i>Shear-wall candidates<input id="show-walls" type="checkbox" role="switch" checked></label>
+          <label class="layer-row" data-local-layer><i class="layer-mark" style="--swatch:#ffd071"></i>Proposed beams<input id="show-beams" type="checkbox" role="switch" checked></label>
+          <label class="layer-row" data-local-layer><i class="layer-mark" style="--swatch:#ac97f0"></i>Proposed slab regions<input id="show-slabs" type="checkbox" role="switch" checked></label>
+          <div class="opacity-box"><label for="pilot-opacity">Architectural opacity <output id="pilot-opacity-value" for="pilot-opacity">24%</output></label><input type="range" id="pilot-opacity" min="10" max="100" value="24" style="--range:15.6%"></div>
+        </div>
+      </aside>
+      <section class="panel viewer" aria-labelledby="pilot-viewer-title">
+        <div class="viewer-head">
+          <div class="viewer-title"><h2 id="pilot-viewer-title">X-Ray view</h2></div>
+          <div class="segments" id="local-view-toggle" aria-label="View" role="group"><button type="button" id="view-3d" aria-pressed="true">3D model</button><button type="button" id="view-2d" aria-pressed="false">2D plan</button></div>
+        </div>
+        <div class="stage pilot-stage" id="pilot-stage">
+          <canvas id="ifc-canvas" tabindex="0" aria-label="IFC model and structural candidates"></canvas>
+          <div class="viewport-label"><span class="view-dot"></span><span id="pilot-view-label">3D IFC MODEL</span></div>
+          <div class="view-tools" aria-label="Camera controls"><button type="button" id="pilot-in" aria-label="Zoom in">+</button><button type="button" id="pilot-out" aria-label="Zoom out">−</button><button type="button" id="pilot-reset" aria-label="Reset view">⤢</button></div>
+          <div class="stage-bottom"><p class="view-tip" id="pilot-tip">Drag to orbit · Click to select a candidate</p><span class="map-axis" id="map-axis" hidden>+Y ↑ &nbsp; +X →</span></div>
+        </div>
+        <div class="levels-bar" id="pilot-levels" hidden><span class="level-label">Plan level</span><div class="level-options" id="pilot-level-buttons" role="group" aria-label="Plan level"></div></div>
+        <div class="viewer-status"><span><i class="status-dot"></i><span id="scheme-view-status">Concrete scheme</span></span><span id="geometry-count"></span></div>
+      </section>
+      <aside class="panel pilot-inspector">
+        <div class="panel-heading"><h2 id="inspector-heading">Engineering feedback</h2></div>
+        <div class="pilot-control design-panel" id="design-panel">
+          <strong id="chosen-name"></strong>
+          <p id="design-empty" class="control-help" hidden></p>
+          <div id="design-result">
+            <ol id="design-path" class="design-path" aria-label="Proposed vertical load path"></ol>
+            <div class="design-impact">
+              <p id="design-effect"></p>
+              <p id="design-choice-warning" class="design-alert" hidden></p>
+            </div>
+            <div class="design-metrics" id="design-metrics"></div>
+            <p class="design-alert" id="design-site-warning" aria-live="polite"></p>
+            <p class="control-help" id="design-check"></p>
+            <button type="button" id="design-focus" class="secondary-button scheme-focus">Show entire model</button>
+            <a class="design-ref" href="https://www.steelconstruction.info/images/d/d0/SS050a.pdf" target="_blank" rel="noopener noreferrer">SCI · Truss and column schemes</a>
+          </div>
+        </div>
+        <div class="pilot-control engineering-review" id="review-panel">
+          <div class="review-block">
+            <h3>Model observations</h3>
+            <p id="review-data" aria-live="polite"></p>
+            <div id="review-evidence" class="pilot-facts"></div>
+          </div>
+          <div class="review-block" id="review-clusters">
+            <h3>Roof</h3>
+            <div id="review-options" class="review-options" role="group" aria-label="Roof groups"></div>
+            <p id="review-current"></p>
+          </div>
+          <div class="review-block">
+            <h3>Design decision to test</h3>
+            <p id="review-advice"></p>
+            <a id="review-source" href="https://www.steelconstruction.info/images/d/da/SBE_SS1.pdf" target="_blank" rel="noopener noreferrer">SCI · Curved steel systems, §3.1.4</a>
+          </div>
+        </div>
+        <div class="pilot-control candidate-panel" id="local-panel" hidden>
+          <div class="scheme-summary">
+            <strong>Concrete beam-and-slab system</strong>
+            <span>Slab → Beam → Column / shear wall</span>
+          </div>
+          <div class="candidate-totals">
+            <div><strong id="column-total">0</strong><span>Column</span></div>
+            <div><strong id="wall-total">0</strong><span>Shear wall</span></div>
+            <div><strong id="beam-total">0</strong><span>Beam</span></div>
+            <div><strong id="slab-total">0</strong><span>Slab region</span></div>
+          </div>
+          <p id="system-scope" class="control-help scheme-scope" aria-live="polite"></p>
+          <button type="button" class="secondary-button scheme-focus" id="focus-scheme">Show entire model</button>
+          <label for="candidate-select" class="pilot-field-label">Select a scheme element</label>
+          <select id="candidate-select" class="pilot-select"></select>
+          <div id="candidate-detail" class="candidate-detail" aria-live="polite"></div>
+        </div>
+      </aside>
+    </section>
+<details id="agents" hidden open><summary>X-Ray · Six specialist agents <span></span></summary><p>Rule-based assessments updated for the model. Results are geometric proposals and do not include engineering calculations.</p><div class="agentGrid"></div></details>
+    <footer class="notice"><span class="notice-icon" aria-hidden="true">i</span><p><strong>Early design support.</strong> <span id="scope-notice">IFC geometry supports exploration of layouts and support options. Load paths and member sizes require an analytical model.</span></p><button class="text-button notice-link" type="button" id="show-method">Review the method</button></footer>
+    <dialog id="pilot-method" class="dialog" aria-labelledby="pilot-method-heading">
+      <div class="dialog-head"><div><h2 id="pilot-method-heading">How is the structural scheme generated?</h2></div><button class="icon-button" id="close-method" type="button" aria-label="Close">×</button></div>
+      <div class="dialog-body prose">
+        <p>The design assistant reads IFC roof surfaces or an upper slab candidate and explores up to eight wireframe schemes following the roof geometry. Continuous roof spans can produce perimeter-supported trusses; valid radial traces can produce centrally supported ribs. Lattice, shell, gridshell, hybrid and concrete studies reuse sampled roof strips. Curvature and depth offsets are illustrative. A visible scheme does not establish fit, capacity or constructability.</p>
+        <p>Plan spans are measured from the geometry. Lower-level slab footprints and proximity to openings are preliminary geometric checks only. Member sections are symbolic; support and substructure continuity require an engineering model.</p>
+        <p>The whole-building view groups IFC beam top regions by position and elevation. Filled markers show group centres, light-blue lines approximate IFC profiles, and yellow rings show geometric lower ends. Support behavior is a separate engineering assumption.</p>
+        <p>The local scheme first identifies near-horizontal slab surfaces at the selected two levels. Architectural wall footprints are sampled 1.10 m above each level.</p>
+        <p>Column candidates use wall junctions or long wall traces within both slab projections. Aligned walls on the other level are reported in element details. Shear-wall candidates use overlapping similarly oriented walls. Readable door, window and opening geometry filters candidates.</p>
+        <p>Beam axes connect column and shear-wall candidates within the upper slab footprint. Slab regions are areas geometrically enclosed by three supporting edges. Section thicknesses are symbolic. Beam spans are geometric distances between connections.</p>
+        <p>The scheme covers only the colored slab area. Structural solutions outside it require separate review. Loads, span suitability, seismic behavior and continuity to foundations require analysis.</p>
+        <p>The pilot focuses on the architectural shell and listed structural categories. Some detailed IFC geometry may be incompletely represented.</p>
+        <p><a href="https://www.istructe.org/resources/guidance/conceptual-design-of-buildings/" target="_blank" rel="noopener noreferrer">IStructE · Conceptual building design</a></p>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+node_modules/
+vendor/
+project/
+*.ifc
+*.ifczip
+*.rvt
+*.3dm
+*.bin.gz
+.env*

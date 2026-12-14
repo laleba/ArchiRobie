@@ -25,3 +25,11 @@ Keep earlier Sites versions and issue changes as new versions so behavior can be
 ## D06 · Fabrication as an evaluation boundary — proposed
 
 Start with one design-to-fabrication case to compare predictions, human interventions and physical outcomes. This could reveal when computational evidence is insufficient. The study design, evaluation criteria and permissible scope of autonomy remain open. No autonomous fabrication is authorized by this proposal.
+
+## D07 · Visible alternatives before agent review — implemented in Sites v14
+
+Expose system choices and their geometry flags before optional AI review. Keep architectural effects and unresolved checks visible alongside measured plan runs. A radial arm, a roof strip and a concrete half-bay represent different distances, so the matrix does not rank systems by length. The architect selects a study for further review.
+
+## D08 · Portable X-Ray source — adopted, extends D01
+
+Track the v14 application in GitHub with a synthetic pavilion replacing the Sites project preview. Restore browser dependencies from the npm lockfile. Keep runtime role modules together with the application to avoid duplicate implementations. GitHub and Sites have independent histories and publishing to one does not update the other.

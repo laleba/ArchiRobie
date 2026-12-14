@@ -5,7 +5,9 @@ Assoc. Prof. Dr. Lale Başarır | İzmir University of Economics
 **Conceptual lead:** Lale Başarır  
 **Initiative:** UMAI Lab (independent research initiative)
 
-**Project status:** Concept-stage multi-agent framework for architectural design decisions. Public materials describe the agent architecture and decision workflow.
+**Project status** — The broader framework is conceptual. [Run X-Ray v14](apps/xray/README.md) for the working geometry and decision-support prototype. Start with the synthetic pavilion or open your own IFC locally.
+
+[Application source](apps/xray/) · [Six review roles](agents/README.md) · [Tests](tests/xray.test.mjs) · [Research context](PROJECT_CONTEXT.md) · [Implementation status](PROJECT_STATUS.md) · [Decisions](DECISIONS.md)
 
 **Proposed pilot:** Use a single design-to-fabrication case to examine whether an AI-assisted workflow can surface production constraints, compare design options, and help architects document the reasons for a decision.
 

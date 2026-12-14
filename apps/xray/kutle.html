@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101316">
+  <title>From massing to structural scheme · ArchiRobie X-Ray</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./ifc.css?v=6">
+  <link rel="stylesheet" href="./massing.css?v=2">
+  <script type="module" src="./massing-app.js?v=13"></script>
+<link rel="stylesheet" href="./studio.css?v=13"></head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="./kutle.html"><span class="brand-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5.2v9.6L12 22l-9-5.2V7.2zM3.5 7.5 12 12l8.5-4.5M12 12v9.5"/></svg></span>ArchiRobie</a>
+      <span class="top-divider"></span><span class="product">X-Ray</span>
+      <div class="top-actions"><a class="help-button" href="./">Inspect IFC model</a></div>
+    </div>
+  <nav class="studioNav" aria-label="ArchiRobie modules"><a href="./kutle.html" aria-current="page">X-Ray</a><span title="Environmental Systems Outlook">ESO</span><span>NeuroArchitect</span><span>The Oracle</span><span title="Regulations">ByLawer</span><small>X-Ray active · Other modules planned</small></nav></header>
+  <main class="page">
+    <section class="intro">
+      <div><h1>From massing to structural scheme</h1><p>Edit the plan outline. See how reinforced concrete frame layouts respond to the geometry.</p></div>
+    </section><details id="agents" open><summary>X-Ray · Six specialist agents <span></span></summary><p>Rule-based assessments updated from the model. Results are geometric suggestions, without engineering calculations.</p><div class="agentGrid"></div></details>
+    <div class="workspace pilot-workspace mass-workspace">
+      <aside class="panel pilot-aside">
+        <div class="panel-heading"><h2>Massing and design preference</h2></div>
+        <form class="pilot-control mass-inputs" id="mass-inputs">
+          <label>Width (m)<input name="width" type="number" min="4" max="40" step="any" value="18" required></label>
+          <label>Depth (m)<input name="depth" type="number" min="4" max="40" step="any" value="12" required></label>
+          <label>Total height (m)<input name="height" type="number" min="2" max="24" step="any" value="10.8" required></label>
+          <label>Assumed story count<input name="stories" type="number" min="1" max="6" step="1" value="3" required></label>
+          <p class="control-help" id="mass-assumptions"></p>
+        </form>
+        <section class="pilot-control contour-edit" aria-labelledby="contour-heading">
+          <h3 id="contour-heading">Plan outline</h3>
+          <svg id="contour-editor" viewBox="0 0 210 113" role="img" aria-label="Massing plan and arc handle">
+            <path id="contour-outline"></path>
+            <line id="contour-chord"></line>
+            <path id="contour-arc"></path>
+            <circle id="contour-handle" r="7"></circle>
+          </svg>
+          <label for="contour-rise">Arc rise <output id="contour-value" for="contour-rise">0.00 m</output></label>
+          <input id="contour-rise" type="range" min="0" max="4.5" step="0.05" value="0" aria-describedby="contour-help">
+          <p id="contour-help" class="control-help">Drag the handle outward or use the slider. The arc is identical on every story.</p>
+          <button class="help-button contour-reset" type="button" id="contour-reset" disabled>Restore straight edge</button>
+        </section>
+        <div class="pilot-control">
+          <label class="pilot-field-label" for="mass-priority">Design preference</label>
+          <select class="pilot-select" id="mass-priority"><option value="shorter">Compare shorter spans</option><option value="clear">Keep the center open</option></select>
+        </div>
+        <div class="pilot-control">
+          <label class="help-button mass-file" for="mass-file">Open 3D massing file</label>
+          <input type="file" id="mass-file" accept=".obj,.ifc" aria-describedby="mass-file-help mass-file-status">
+          <p id="mass-file-help" class="control-help">Single rectangular prism · OBJ (meters, Z up) or Archicad Morph IFC</p>
+          <p id="mass-file-status" class="control-help" role="status"></p>
+        </div>
+      </aside>
+      <section class="panel viewer" aria-labelledby="viewer-heading">
+        <div class="viewer-head">
+          <div class="viewer-title"><h2 id="viewer-heading">X-Ray view</h2></div>
+          <div class="segments" role="group" aria-label="View">
+            <button type="button" id="mass-3d" aria-pressed="true">3D model</button><button type="button" id="mass-2d" aria-pressed="false">2D plan</button>
+          </div>
+        </div>
+        <div class="stage mass-stage">
+          <canvas id="drawing" tabindex="0" aria-label="3D massing and proposed structure"></canvas>
+          <div class="viewport-label"><span class="view-dot"></span><span id="mass-view-label">3D · PROPOSAL</span></div>
+          <div class="view-tools" aria-label="Camera controls">
+            <button type="button" id="mass-in" aria-label="Zoom in">+</button><button type="button" id="mass-out" aria-label="Zoom out">−</button><button type="button" id="mass-reset" aria-label="Reset camera">⤢</button>
+          </div>
+          <div class="stage-bottom"><p class="view-tip" id="mass-view-tip">Drag: rotate · Click: element details</p><div class="axes" id="mass-axes" aria-hidden="true"></div></div>
+        </div>
+        <div class="viewer-status"><span><i class="status-dot"></i>Transparent shell: massing</span><span id="mass-picked" role="status">Colored elements: proposal</span></div>
+      </section>
+      <aside class="panel pilot-inspector">
+        <div class="panel-heading"><h2>Structural scheme options</h2></div>
+        <div class="pilot-control">
+          <div class="design-switches" role="group" aria-label="Layout option" id="mass-layouts"></div>
+          <div aria-live="polite" class="design-impact" id="mass-comparison">
+            <ol class="design-path" aria-label="Proposed gravity load path"><li>Slab</li><li>Beam</li><li>Column</li></ol>
+            <p id="mass-effect"></p>
+            <p class="design-alert" id="mass-conflict" hidden>This option conflicts with the preference to keep the center open.</p>
+            <div class="design-metrics">
+              <table aria-label="Compare layouts"><thead><tr><th scope="col">Per story</th><th scope="col">Interior row</th><th scope="col">Perimeter</th></tr></thead><tbody id="mass-metrics"></tbody></table>
+            </div>
+            <p id="mass-arc-feedback" class="design-alert" hidden></p>
+            <p id="mass-check"></p>
+          </div>
+        </div>
+        <div class="pilot-control">
+          <label class="layer-row"><i class="layer-mark" style="--swatch:#9eb5c3"></i>Massing<input type="checkbox" role="switch" data-mass-layer="architecture" checked></label>
+          <label class="layer-row"><i class="layer-mark" style="--swatch:#ffac72"></i>Proposed columns<input type="checkbox" role="switch" data-mass-layer="column" checked></label>
+          <label class="layer-row"><i class="layer-mark" style="--swatch:#e18554"></i>Proposed beams<input type="checkbox" role="switch" data-mass-layer="beam" checked></label>
+          <label class="layer-row"><i class="layer-mark" style="--swatch:#9aaec6"></i>Proposed slabs<input type="checkbox" role="switch" data-mass-layer="slab" checked></label>
+        </div>
+      </aside>
+    </div>
+    <div class="notice"><p><strong>Early design support.</strong> Sections are indicative. Lateral stability, shear walls, foundations, and member sizing require engineering design.</p></div>
+  </main>
+</body>
+</html>
